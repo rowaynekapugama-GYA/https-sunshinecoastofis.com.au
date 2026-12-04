@@ -61,7 +61,7 @@ export function headTags(input: HeadInput, ctx: RenderContext): string {
     `<meta name="twitter:title" content="${esc(seo.ogTitle || title)}">`,
     description ? `<meta name="twitter:description" content="${esc(seo.ogDescription || description)}">` : '',
     ogImage ? `<meta name="twitter:image" content="${esc(ogImage)}">` : '',
-    t.searchConsoleVerification ? `<meta name="google-site-verification" content="${esc(t.searchConsoleVerification)}">` : '',
+    ...searchConsoleCodes(t.searchConsoleVerification).map((c) => `<meta name="google-site-verification" content="${esc(c)}">`),
     '<link rel="icon" href="/favicon.svg" type="image/svg+xml">',
     '<link rel="icon" href="/favicon.ico" sizes="32x32">',
     '<link rel="apple-touch-icon" href="/apple-touch-icon.png">',
@@ -87,6 +87,15 @@ export function headTags(input: HeadInput, ctx: RenderContext): string {
  * The Search Console verification meta tag is not analytics and is always included.
  * Google Tag Manager is installed separately, from one container ID (lib/gtm.ts).
  */
+/**
+ * Google Search Console ownership: this code is on every page (added 4 Dec 2026). A different code
+ * entered in the dashboard (Site Settings > Google Search Console verification code) is added
+ * alongside it; Google allows more than one.
+ */
+const SEARCH_CONSOLE_VERIFICATION = 'NpEyPMr7oLpMBBMC6gxQbUWK_pAZMezR5TDuG18LnQM';
+const searchConsoleCodes = (fromDashboard?: string) =>
+  [...new Set([SEARCH_CONSOLE_VERIFICATION, (fromDashboard || '').trim()].filter(Boolean))];
+
 const validGa4 = (id?: string) => Boolean(id && /^(G|GT|AW)-[A-Z0-9]+$/i.test(id.trim()));
 const validPixel = (id?: string) => Boolean(id && /^\d+$/.test(id.trim()));
 

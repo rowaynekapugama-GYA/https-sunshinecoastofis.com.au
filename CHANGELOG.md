@@ -1,5 +1,14 @@
 # Changelog
 
+## 3.7.3 (4 Dec 2026): Google Search Console verification tag on every page
+
+- `<meta name="google-site-verification" content="NpEyPMr7oLpMBBMC6gxQbUWK_pAZMezR5TDuG18LnQM">` is in the `<head>` of every page:
+  - all pages built from the dashboard, including blog posts and the 404 page (`lib/head.ts`)
+  - both Google Ads landing pages (`public/lp/dental-implants.html`, `public/lp/wisdom-teeth.html`)
+- **Dashboard field:** a different code entered in Site Settings > "Google Search Console verification code" is added alongside it, since Google allows more than one.
+- **Nothing else changed.**
+- **Note:** 3.7.1 and 3.7.2, the /feedback/ review page changes of 11 and 12 Nov, have not been released. This release is built on main without them.
+
 ## 3.7.0 (10 Nov 2026): /feedback/ star rating restored
 
 The old site's /feedback/ page (the link the practice sends patients after a procedure) asked for a 1 to 5 star rating: 1 to 4 stars opened a feedback box emailed to reception, 5 stars went to Google. The new site had a plain feedback form there instead. Restored, at the same address:
