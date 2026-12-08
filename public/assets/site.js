@@ -185,6 +185,7 @@ function auDate(v) {
   return d.getFullYear() === +m[3] && d.getMonth() === m[2] - 1 && d.getDate() === +m[1] && +m[3] >= 1900 ? d : null;
 }
 var REQUIRED_MSG = {
+  title: 'Please choose a title.',
   medicare_number: "Please enter your Medicare number, or NA if you don't have a Medicare card.",
   medicare_reference: "Please enter your reference number, or NA if you don't have a Medicare card.",
   allergies: 'Please list any allergies, or NKA if you have no known allergies.'

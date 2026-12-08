@@ -101,11 +101,12 @@ export const FORMS: Record<string, FormDef> = {
   patientForm: {
     kind: 'patient-form',
     label: 'Patient information form',
-    subject: (f) => `Patient information form: ${join(f.first_name, f.surname)}`,
+    subject: (f) => `Patient information form: ${join(f.title, f.first_name, f.surname)}`,
     replyTo: 'email',
-    store: ['first_name', 'surname', 'dob', 'phone_mobile', 'phone_landline', 'email', 'fee_policy_agreed', 'consent_agreed', 'ai_agreed'],
+    store: ['title', 'first_name', 'surname', 'dob', 'phone_mobile', 'phone_landline', 'email', 'fee_policy_agreed', 'consent_agreed', 'ai_agreed'],
     dates: ['dob', 'parent_dob', 'fee_policy_date', 'consent_date', 'ai_date'],
     required: {
+      title: 'Please choose a title.',
       first_name: 'Please enter your first name.',
       surname: 'Please enter your surname.',
       dob: 'Please enter your date of birth.',
@@ -142,6 +143,7 @@ export const FORMS: Record<string, FormDef> = {
       [
         'Patient Information',
         [
+          ['Title', 'title'],
           ['First Name', 'first_name'],
           ['Surname', 'surname'],
           ['Date of Birth', 'dob'],
@@ -211,7 +213,7 @@ export const FORMS: Record<string, FormDef> = {
       ['Consent to collect patient information', [['Consent given', 'consent_agreed'], ['Full name', 'consent_name'], ['Date', 'consent_date'], ['Parent or guardian', 'consent_guardian']]],
       ['Use of AI in your care', [['Acknowledged', 'ai_agreed'], ['Full name', 'ai_name'], ['Date', 'ai_date'], ['Parent or guardian', 'ai_guardian']]],
     ],
-    summary: (f) => ({ name: join(f.first_name, f.surname), email: v(f, 'email'), phone: v(f, 'phone_mobile') || v(f, 'phone_landline'), message: 'Patient information form. The full form was emailed to the practice (medical details are not stored on the website).' }),
+    summary: (f) => ({ name: join(f.title, f.first_name, f.surname), email: v(f, 'email'), phone: v(f, 'phone_mobile') || v(f, 'phone_landline'), message: 'Patient information form. The full form was emailed to the practice (medical details are not stored on the website).' }),
   },
   // /feedback/ star rating (3.7.0): a 1 to 4 star rating opens this form; 5 stars goes to Google instead.
   feedbackForm: {
