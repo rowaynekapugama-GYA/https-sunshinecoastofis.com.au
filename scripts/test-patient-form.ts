@@ -33,6 +33,7 @@ ok(!isMedicareNumber('12345'), 'short Medicare number refused');
 
 // ---- a fully completed form
 const full = (): Fields => ({
+  title: 'Ms',
   first_name: 'Jane',
   surname: 'Citizen',
   dob: '1985-11-05',
@@ -86,7 +87,8 @@ const text = renderText(def, f, [], 'https://sunshinecoastofis.com.au/patient-in
 ok(text.includes('First Name: Jane') && text.includes('Surname: Citizen'), 'email has First Name and Surname as separate rows');
 ok(text.includes('Date of Birth: 05/11/1985') && !text.includes('1985-11-05') && !text.includes('11/05/1985'), 'email shows Date of Birth: 05/11/1985');
 ok(text.includes('Medicare: NA') && text.includes('Allergies: NKA'), 'email shows NA and NKA as entered');
-ok(def.subject!(f) === 'Patient information form: Jane Citizen', 'email subject uses first name and surname');
+ok(def.subject!(f) === 'Patient information form: Ms Jane Citizen', 'email subject uses title, first name and surname');
+ok(text.includes('Title: Ms'), 'email has a Title row');
 
 // ---- dashboard and CSV display
 ok(fieldLabel('patient-form', 'first_name') === 'First Name' && fieldLabel('patient-form', 'surname') === 'Surname', 'dashboard labels First Name and Surname');
