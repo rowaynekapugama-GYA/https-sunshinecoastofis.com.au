@@ -228,6 +228,8 @@ export interface Media {
    * What is in the photo, in a few words. Used by search engines and screen readers.
    */
   alt: string;
+  prefix?: string | null;
+  _objectKey?: string | null;
   updatedAt: string;
   createdAt: string;
   url?: string | null;
@@ -621,6 +623,8 @@ export interface PagesSelect<T extends boolean = true> {
  */
 export interface MediaSelect<T extends boolean = true> {
   alt?: T;
+  prefix?: T;
+  _objectKey?: T;
   updatedAt?: T;
   createdAt?: T;
   url?: T;
@@ -954,7 +958,7 @@ export interface SiteSetting {
   tracking?: {
     ga4Id?: string | null;
     /**
-     * Leave blank unless a container is set up.
+     * Not used: the website's Tag Manager container (GTM-TZ7DJSC2) is set in the code and Vercel (NEXT_PUBLIC_GTM_ID). Leave blank.
      */
     gtmId?: string | null;
     /**
@@ -999,6 +1003,9 @@ export interface SiteStatus {
   lastPublishedBy?: string | null;
   lastPublishStatus?: string | null;
   lastImportAt?: string | null;
+  lastBuildAt?: string | null;
+  lastBuildOk?: boolean | null;
+  lastBuildMessage?: string | null;
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -1108,6 +1115,9 @@ export interface SiteStatusSelect<T extends boolean = true> {
   lastPublishedBy?: T;
   lastPublishStatus?: T;
   lastImportAt?: T;
+  lastBuildAt?: T;
+  lastBuildOk?: T;
+  lastBuildMessage?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;

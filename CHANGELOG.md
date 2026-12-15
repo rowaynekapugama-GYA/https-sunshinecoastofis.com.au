@@ -1,5 +1,27 @@
 # Changelog
 
+## 3.7.4 (15 Dec 2026): blog articles with photos can be saved and published again
+
+An update to the existing repo (main at 3.7.3), not a rebuild. Design, wording, addresses, forms, the landing pages and their call tracking number are unchanged.
+
+- **The problem:** the Vercel Blob photo storage reads a column `_objectkey` (and `prefix`) on the `media` table that no migration had created. With the Blob token set, as on Vercel, every photo lookup failed with `Failed query: select "id", "alt", "_objectkey", ... from "media"`:
+  - saving or publishing an article with a featured photo failed, and the article was not saved;
+  - the Media Library and the photo picker could not load;
+  - every build's content pull failed and quietly built from the files in the repo, so no dashboard change (new articles included) reached the website. The only trace was one `[pull-content] skipped:` line in the Vercel build log.
+- **Database:** migration `20261215_000001_media_storage_columns` only adds columns, and only if they are missing (`ADD COLUMN IF NOT EXISTS`): `media._objectkey`, `media.prefix`, and `site_status.last_build_at`, `last_build_ok`, `last_build_message`. Nothing is dropped, renamed or rewritten; `down` does nothing on purpose.
+- **Blob plugin:** `alwaysInsertFields: true` (`payload.config.ts`), so the database shape is the same with or without the Blob token (local, preview, production).
+- **No more silent fallback:**
+  - `scripts/pull-content.ts` prints a boxed `[pull-content] ERROR: the build could NOT read the dashboard content.` with the reason, and saves the result to Site status after every build (success too).
+  - The dashboard publish panel (`/admin` and `/cms`) shows a red line when the last build could not read the dashboard.
+  - `scripts/build.mjs` prints an ERROR line when migrations fail.
+- **Clearer dashboard errors:**
+  - A failed article save says "The article was NOT saved/published" and that the text is still on screen.
+  - A failed Publish website shows Vercel's reply instead of "Request failed".
+  - The Media Library and photo picker show "The photo library could not be loaded" with the reason, instead of looking empty.
+- **Phone photos:** before uploading, the browser shrinks any photo over 4MB to at most 2400px wide (WebP, or JPG where the browser cannot write WebP), so uploads stay under Vercel's 4.5MB limit. HEIC photos are converted the same way where the browser can read them (Safari on iPhone, iPad and Mac; iPhones also hand over a JPG on their own). Where it cannot, a clear message explains how to save the photo as JPG. The uploader states the limit. New file `dashboard/lib/preparePhoto.ts`.
+- **Files:** `migrations/20261215_000001_media_storage_columns.ts` (+ `.json` schema snapshot, `migrations/index.ts`), `payload.config.ts`, `payload-types.ts`, `cms/globals/SiteStatus.ts`, `scripts/pull-content.ts`, `scripts/build.mjs`, `cms/components/PublishPanel.tsx`, `dashboard/ui/PublishPanel.tsx`, `dashboard/lib/api.ts`, `dashboard/lib/preparePhoto.ts`, `dashboard/ui/MediaPicker.tsx`, `dashboard/editors/MediaLibrary.tsx`, `dashboard/editors/PostEditor.tsx`.
+- **Note:** once this is live the website is built from the dashboard again, as designed, so any page edits saved in the dashboard since go-live will appear with the next build.
+
 ## 3.7.3 (4 Dec 2026): Google Search Console verification tag on every page
 
 - `<meta name="google-site-verification" content="NpEyPMr7oLpMBBMC6gxQbUWK_pAZMezR5TDuG18LnQM">` is in the `<head>` of every page:

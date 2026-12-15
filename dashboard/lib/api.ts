@@ -1,4 +1,5 @@
 'use client';
+import { preparePhoto } from './preparePhoto';
 
 /**
  * Thin client for Payload's REST API from the dashboard. Every call sends the
@@ -25,7 +26,15 @@ async function handle<T>(res: Response): Promise<T> {
     data = { message: text };
   }
   if (!res.ok) {
-    const msg = data?.errors?.[0]?.data?.errors?.map((e: any) => `${e.label || e.path}: ${e.message}`).join('; ') || data?.errors?.[0]?.message || data?.error || data?.message || `Request failed (${res.status})`;
+    // Vercel turns away anything over 4.5MB before it reaches the dashboard (413, plain text).
+    if (res.status === 413) throw new ApiError('That file is too large to upload (the limit is 4.5MB). Photos are made smaller automatically, so please try again or choose a smaller file.', 413);
+    const msg =
+      data?.errors?.[0]?.data?.errors?.map((e: any) => `${e.label || e.path}: ${e.message}`).join('; ') ||
+      data?.errors?.[0]?.message ||
+      data?.error ||
+      data?.detail ||
+      (typeof data?.message === 'string' && data.message.length < 300 ? data.message : '') ||
+      `Something went wrong (error ${res.status}). Please try again, and if it keeps happening send GYA a screenshot of this message.`;
     throw new ApiError(msg, res.status);
   }
   return data as T;
@@ -40,9 +49,11 @@ export const api = {
   patch: <T = any>(url: string, body: unknown) => fetch(url, { method: 'PATCH', credentials: 'include', ...json(body), headers: { 'Content-Type': 'application/json' } }).then((r) => handle<T>(r)),
   delete: <T = any>(url: string) => fetch(url, { method: 'DELETE', credentials: 'include' }).then((r) => handle<T>(r)),
   /** Upload a file to a collection (create) or replace the file on an existing doc (id given). */
-  upload: <T = any>(collection: string, file: File, data: Record<string, unknown> = {}, id?: number | string) => {
+  upload: async <T = any>(collection: string, file: File, data: Record<string, unknown> = {}, id?: number | string) => {
+    // Photos are shrunk and converted in the browser first (HEIC, large phone photos): see preparePhoto.ts.
+    const ready = collection === 'media' ? await preparePhoto(file) : file;
     const fd = new FormData();
-    fd.append('file', file);
+    fd.append('file', ready);
     fd.append('_payload', JSON.stringify(data));
     return fetch(id ? `/api/${collection}/${id}` : `/api/${collection}`, { method: id ? 'PATCH' : 'POST', credentials: 'include', body: fd }).then((r) => handle<T>(r));
   },

@@ -113,6 +113,9 @@ export default buildConfig({
       collections: { media: true },
       token: process.env.BLOB_READ_WRITE_TOKEN || '',
       clientUploads: true, // upload straight from the browser, so large photos are not limited by the 4.5MB function body cap
+      // Keep the plugin's columns (_objectkey, prefix) in the schema even when Blob is off (local, preview),
+      // so the database shape is the same everywhere. Added by migration 20261215_000001_media_storage_columns.
+      alwaysInsertFields: true,
     }),
   ],
   sharp,

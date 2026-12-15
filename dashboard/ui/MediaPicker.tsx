@@ -1,6 +1,7 @@
 'use client';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { api, mediaSrc } from '../lib/api';
+import { PHOTO_ACCEPT, UPLOAD_LIMIT_MB, isPhoto } from '../lib/preparePhoto';
 import { Modal, TextInput } from './fields';
 import { Icons } from './Icons';
 import { useToast } from './Toast';
@@ -12,12 +13,20 @@ export function MediaPicker({ onSelect, onClose }: { onSelect: (m: MediaDoc) => 
   const [docs, setDocs] = useState<MediaDoc[]>([]);
   const [q, setQ] = useState('');
   const [page, setPage] = useState(1);
+  const [loadError, setLoadError] = useState('');
   const [pages, setPages] = useState(1);
   const [busy, setBusy] = useState(false);
   const [tab, setTab] = useState<'library' | 'upload'>('library');
   const load = useCallback(async () => {
     const where = q ? `&where[or][0][alt][contains]=${encodeURIComponent(q)}&where[or][1][filename][contains]=${encodeURIComponent(q)}` : '';
-    const r = await api.get(`/api/media?limit=40&page=${page}&sort=-createdAt${where}`);
+    let r: any;
+    try {
+      r = await api.get(`/api/media?limit=40&page=${page}&sort=-createdAt${where}`);
+      setLoadError('');
+    } catch (e) {
+      setLoadError((e as Error).message);
+      return;
+    }
     setDocs(r.docs);
     setPages(r.totalPages || 1);
   }, [q, page]);
@@ -43,7 +52,14 @@ export function MediaPicker({ onSelect, onClose }: { onSelect: (m: MediaDoc) => 
       ) : (
         <>
           <input className="d-input" placeholder="Search by description or file name" value={q} onChange={(e) => (setQ(e.target.value), setPage(1))} style={{ marginBottom: 14 }} />
-          {docs.length ? (
+          {loadError ? (
+            <div className="d-notice warn" role="alert">
+              <div className="grow">
+                <strong>The photo library could not be loaded.</strong>
+                <small>{loadError} Please send GYA a screenshot of this message.</small>
+              </div>
+            </div>
+          ) : docs.length ? (
             <div className="d-media-grid">
               {docs.map((m) => (
                 <button key={m.id} type="button" className="d-media-item" onClick={() => onSelect(m)} disabled={busy}>
@@ -91,8 +107,8 @@ export function Uploader({ onDone, multiple = false, onEach }: { onDone?: (m: Me
 
   const pick = (list: FileList | null) => {
     if (!list || !list.length) return;
-    const arr = Array.from(list).filter((f) => f.type.startsWith('image/'));
-    if (!arr.length) return toast('Please choose an image file (JPG, PNG or WebP).', 'error');
+    const arr = Array.from(list).filter(isPhoto);
+    if (!arr.length) return toast('Please choose a photo (JPG, PNG, WebP or HEIC).', 'error');
     if (multiple) setFiles(arr);
     else {
       setFile(arr[0]);
@@ -145,9 +161,9 @@ export function Uploader({ onDone, multiple = false, onEach }: { onDone?: (m: Me
         <button type="button" className="d-btn" onClick={() => inputRef.current?.click()}>
           Choose from your computer
         </button>
-        <input ref={inputRef} type="file" accept="image/*" multiple={multiple} hidden onChange={(e) => pick(e.target.files)} />
+        <input ref={inputRef} type="file" accept={PHOTO_ACCEPT} multiple={multiple} hidden onChange={(e) => pick(e.target.files)} />
         <p className="d-help" style={{ marginTop: 10 }}>
-          JPG, PNG or WebP. Phone photos are fine: large images are resized automatically.
+          JPG, PNG, WebP or HEIC, up to {UPLOAD_LIMIT_MB}MB per upload. Phone photos are fine: larger photos are made smaller automatically before uploading.
         </p>
         {multiple && files.length > 0 && <p className="d-help">{files.map((f) => f.name).join(', ')}</p>}
         {!multiple && file && <p className="d-help">Selected: {file.name}</p>}

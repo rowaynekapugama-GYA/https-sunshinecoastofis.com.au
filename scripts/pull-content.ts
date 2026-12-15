@@ -11,6 +11,10 @@
  * Safe by design: if DATABASE_URL is missing, the database is unreachable, or the
  * dashboard has never been imported, the files already in the repo are left untouched
  * and the build carries on with them. It never fails a build.
+ *
+ * It is never quiet about it, though (3.7.4): a failed pull prints a boxed ERROR in the
+ * Vercel build log, and the result is saved to Site status so the dashboard shows a red
+ * notice when the last build could not read the dashboard.
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -36,10 +40,12 @@ async function main() {
   const templates = read<Record<string, TemplateDef>>('content/templates/sections.json');
   const fieldType = (t: string, k: string) => templates[t]?.fields?.[k]?.type;
   const payload = await getPayload({ config });
+  activePayload = payload;
   try {
     const pages = await payload.find({ collection: 'pages', limit: 500, depth: 1, overrideAccess: true, where: { _status: { equals: 'published' } } });
     if (!pages.docs.length) {
       console.log('[pull-content] The dashboard has no published pages yet (run Import on the dashboard); building from the files in the repo.');
+      await saveBuildStatus(false, 'The dashboard has no published pages yet, so the website was built from the files in the code.');
       return;
     }
     const media = await payload.find({ collection: 'media', limit: 5000, depth: 0, overrideAccess: true });
@@ -85,14 +91,49 @@ async function main() {
     const redirects = await payload.find({ collection: 'redirects', limit: 1000, depth: 0, sort: 'from', overrideAccess: true });
     write('content/redirects.json', redirects.docs.map((r: any) => ({ from: r.from, to: r.to, type: r.type || '301' })));
     console.log(`[pull-content] ${redirects.docs.length} redirects`);
+    await saveBuildStatus(true, `Built from the dashboard: ${pages.docs.length} pages, ${posts.docs.length} blog articles.`);
   } finally {
-    void (payload.db as any)?.pool?.end?.().catch(() => undefined);
+    // The connection is left open on purpose: on a failure the handler at the bottom still
+    // saves the result to Site status. process.exit() closes it either way.
+  }
+}
+
+let activePayload: any = null;
+
+/** Record the result for the dashboard's publish panel. Best effort: never fails the build. */
+async function saveBuildStatus(ok: boolean, message: string) {
+  if (!activePayload) return;
+  try {
+    await activePayload.updateGlobal({
+      slug: 'site-status',
+      overrideAccess: true,
+      data: { lastBuildAt: new Date().toISOString(), lastBuildOk: ok, lastBuildMessage: message.slice(0, 500) },
+    });
+  } catch (e) {
+    console.error(`[pull-content] could not save the build result to Site status: ${(e as Error).message.slice(0, 200)}`);
   }
 }
 
 main()
   .then(() => process.exit(0))
-  .catch((e) => {
-    console.warn(`[pull-content] skipped: ${(e as Error).message}. Building from the files in the repo.`);
+  .catch(async (e) => {
+    const msg = String((e as Error)?.message || e);
+    const line = '='.repeat(72);
+    console.error(
+      [
+        '',
+        line,
+        '[pull-content] ERROR: the build could NOT read the dashboard content.',
+        '[pull-content] This build uses the files in the repo, so recent dashboard changes',
+        '[pull-content] (blog articles, page edits, photos) are NOT on the website.',
+        `[pull-content] Reason: ${msg.slice(0, 600)}`,
+        line,
+        '',
+      ].join('\n'),
+    );
+    // Short reason for the dashboard; the full one is in the Vercel build log above.
+    const table = /^Failed query:.*?\bfrom "([a-z_]+)"/s.exec(msg)?.[1];
+    const reason = table ? `a database query on "${table}" failed (full details in the Vercel build log)` : msg.split('\n')[0].slice(0, 200);
+    await saveBuildStatus(false, `The last website build could not read the dashboard, so recent changes are not live. Reason: ${reason}.`);
     process.exit(0);
   });

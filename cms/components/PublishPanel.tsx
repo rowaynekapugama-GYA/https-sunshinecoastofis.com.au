@@ -8,6 +8,9 @@ type Status = {
   lastPublishedBy?: string | null;
   lastPublishStatus?: string | null;
   lastImportAt?: string | null;
+  lastBuildAt?: string | null;
+  lastBuildOk?: boolean | null;
+  lastBuildMessage?: string | null;
   hookConfigured?: boolean;
   role?: string;
 };
@@ -89,6 +92,11 @@ export const PublishPanel: React.FC = () => {
             {status?.lastPublishedBy ? ` by ${status.lastPublishedBy}` : ''} · Last change {fmt(status?.lastChangedAt)}
             {status?.lastPublishStatus ? ` · ${status.lastPublishStatus}` : ''}
           </div>
+          {status?.lastBuildOk === false && (
+            <div role="alert" style={{ color: 'var(--theme-error-500)', marginTop: 6, fontSize: '0.9rem', fontWeight: 600 }}>
+              Website build on {fmt(status.lastBuildAt)}: {status.lastBuildMessage || 'the build could not read the dashboard, so recent changes are not live.'}
+            </div>
+          )}
           {status && !status.hookConfigured && (
             <div style={{ color: 'var(--theme-error-500)', marginTop: 6, fontSize: '0.9rem' }}>
               Publishing is not connected yet: add the Vercel deploy hook as PUBLISH_HOOK_URL in the Vercel project settings.

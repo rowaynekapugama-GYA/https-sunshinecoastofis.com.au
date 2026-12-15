@@ -9,6 +9,9 @@ type Status = {
   lastPublishedAt?: string | null;
   lastPublishedBy?: string | null;
   lastPublishStatus?: string | null;
+  lastBuildAt?: string | null;
+  lastBuildOk?: boolean | null;
+  lastBuildMessage?: string | null;
   hookConfigured?: boolean;
   role?: string;
 };
@@ -74,6 +77,11 @@ export function PublishPanel({ compact = false, showImport = false }: { compact?
             Last published {fmt(status?.lastPublishedAt)}
             {status?.lastPublishedBy ? ` by ${status.lastPublishedBy}` : ''} · Last change {fmt(status?.lastChangedAt)}
             {status?.lastPublishStatus ? ` · ${status.lastPublishStatus}` : ''}
+          </small>
+        )}
+        {status?.lastBuildOk === false && (
+          <small style={{ color: 'var(--d-danger)', fontWeight: 600 }} role="alert">
+            Website build on {fmt(status.lastBuildAt)}: {status.lastBuildMessage || 'the build could not read the dashboard, so recent changes are not live.'} Please send this message to GYA.
           </small>
         )}
         {status && !status.hookConfigured && <small style={{ color: 'var(--d-danger)' }}>Publishing is not connected yet. GYA needs to add the Vercel deploy hook (PUBLISH_HOOK_URL).</small>}

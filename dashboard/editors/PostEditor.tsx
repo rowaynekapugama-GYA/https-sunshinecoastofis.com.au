@@ -80,7 +80,9 @@ export function PostEditor({ initial, categories, siteUrl, siteName }: { initial
       toast(status === 'published' ? 'Article published in the dashboard. Click Publish website on the dashboard to put it on the site.' : 'Draft saved.', 'success');
       if (isNew) router.replace(`/admin/posts/${r.doc.id}`);
     } catch (e) {
-      toast((e as Error).message, 'error');
+      // Say plainly that nothing was saved, so the article text is not lost by leaving the page.
+      const m = String((e as Error).message || '').trim();
+      toast(`The article was NOT ${status === 'published' ? 'published' : 'saved'}: ${/[.!?]$/.test(m) ? m : `${m}.`} Your text is still here, so keep this page open and send GYA a screenshot if it happens again.`, 'error');
     } finally {
       setBusy(null);
     }

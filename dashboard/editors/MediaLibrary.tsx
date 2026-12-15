@@ -4,12 +4,14 @@ import { api, mediaFull, mediaSrc } from '../lib/api';
 import { useToast } from '../ui/Toast';
 import { Modal, TextInput } from '../ui/fields';
 import { Uploader, type MediaDoc } from '../ui/MediaPicker';
+import { PHOTO_ACCEPT } from '../lib/preparePhoto';
 
 export function MediaLibrary() {
   const toast = useToast();
   const [docs, setDocs] = useState<MediaDoc[]>([]);
   const [q, setQ] = useState('');
   const [page, setPage] = useState(1);
+  const [loadError, setLoadError] = useState('');
   const [pages, setPages] = useState(1);
   const [total, setTotal] = useState(0);
   const [sel, setSel] = useState<MediaDoc | null>(null);
@@ -20,7 +22,14 @@ export function MediaLibrary() {
 
   const load = useCallback(async () => {
     const where = q ? `&where[or][0][alt][contains]=${encodeURIComponent(q)}&where[or][1][filename][contains]=${encodeURIComponent(q)}` : '';
-    const r = await api.get(`/api/media?limit=48&page=${page}&sort=-createdAt${where}`);
+    let r: any;
+    try {
+      r = await api.get(`/api/media?limit=48&page=${page}&sort=-createdAt${where}`);
+      setLoadError('');
+    } catch (e) {
+      setLoadError((e as Error).message);
+      return;
+    }
     setDocs(r.docs);
     setPages(r.totalPages || 1);
     setTotal(r.totalDocs || 0);
@@ -97,7 +106,14 @@ export function MediaLibrary() {
           </div>
         )}
       </div>
-      {docs.length ? (
+      {loadError ? (
+        <div className="d-notice warn" role="alert">
+          <div className="grow">
+            <strong>The photo library could not be loaded.</strong>
+            <small>{loadError} Please send GYA a screenshot of this message.</small>
+          </div>
+        </div>
+      ) : docs.length ? (
         <div className="d-media-grid">
           {docs.map((m) => (
             <button key={m.id} type="button" className="d-media-item" onClick={() => open(m)}>
@@ -169,7 +185,7 @@ export function MediaLibrary() {
                 <button type="button" className="d-btn" onClick={() => replaceRef.current?.click()} disabled={busy}>
                   Choose a new file…
                 </button>
-                <input ref={replaceRef} type="file" accept="image/*" hidden onChange={(e) => e.target.files?.[0] && replace(e.target.files[0])} />
+                <input ref={replaceRef} type="file" accept={PHOTO_ACCEPT} hidden onChange={(e) => e.target.files?.[0] && replace(e.target.files[0])} />
                 <div className="d-help">The new photo takes this one's place on every page that uses it. Keep a similar shape (landscape or portrait) so the layout stays the same.</div>
               </div>
             </div>

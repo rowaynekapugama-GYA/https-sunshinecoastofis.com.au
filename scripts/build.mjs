@@ -18,7 +18,7 @@ const run = (cmd, args, { allowFail = false } = {}) => {
 
 if (process.env.DATABASE_URL) {
   const ok = run('npx', ['payload', 'migrate', '--force-accept-warning'], { allowFail: true });
-  if (!ok) console.warn('[build] migrations failed; continuing with the content files in the repo');
+  if (!ok) console.error('\n[build] ERROR: database migrations FAILED (see the lines above). Continuing, but the dashboard content may not be read.\n');
   run('npx', ['tsx', 'scripts/pull-content.ts'], { allowFail: true });
 } else {
   console.log('[build] DATABASE_URL not set: skipping migrations and content pull');

@@ -13,5 +13,9 @@ export const SiteStatus: GlobalConfig = {
     { name: 'lastPublishedBy', type: 'text' },
     { name: 'lastPublishStatus', type: 'text' },
     { name: 'lastImportAt', type: 'date' },
+    // Written by the build (scripts/pull-content.ts): did the last build read the dashboard?
+    { name: 'lastBuildAt', type: 'date' },
+    { name: 'lastBuildOk', type: 'checkbox' },
+    { name: 'lastBuildMessage', type: 'text' },
   ],
 };
