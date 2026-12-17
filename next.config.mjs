@@ -12,11 +12,39 @@ import { withPayload } from '@payloadcms/next/withPayload';
  *
  * Every redirect is a single hop straight to the final address, trailing slash included.
  */
+const withSlash = (p) => `${String(p).split('#')[0].split('?')[0].replace(/\/+$/, '')}/`;
+
+/** Addresses of the published pages (content/pages/*.json), trailing slash included. */
+function pageRoutes() {
+  try {
+    const dir = new URL('./content/pages/', import.meta.url);
+    return new Set(
+      fs
+        .readdirSync(dir)
+        .filter((f) => f.endsWith('.json'))
+        .map((f) => JSON.parse(fs.readFileSync(new URL(f, dir), 'utf8')))
+        .filter((p) => p.kind !== 'site' && p.route)
+        .map((p) => withSlash(p.route)),
+    );
+  } catch {
+    return new Set();
+  }
+}
+
 function contentRedirects() {
   try {
     const list = JSON.parse(fs.readFileSync(new URL('./content/redirects.json', import.meta.url), 'utf8'));
+    const pages = pageRoutes();
     return list
       .filter((r) => r.from && r.to && r.from !== r.to)
+      .filter((r) => {
+        // 3.7.5: a redirect never hides a page that is on the website. A dashboard redirect from
+        // /patient-information/patient-information-form/ to /patient-information/#forms sent the
+        // "Complete the patient information form" button back to where it was clicked.
+        if (!pages.has(withSlash(r.from))) return true;
+        console.warn(`[redirects] IGNORED ${r.from} -> ${r.to}: ${r.from} is a page on the website. Remove this redirect under Redirects in the dashboard.`);
+        return false;
+      })
       .map((r) => ({ source: r.from.replace(/\/+$/, '') || '/', destination: r.to, statusCode: r.type === '302' ? 302 : 301 }));
   } catch {
     return [];

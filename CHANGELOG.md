@@ -1,5 +1,14 @@
 # Changelog
 
+## 3.7.5 (17 Dec 2026): "Complete the patient information form" button works again
+
+An update to the existing repo (main at 3.7.4).
+
+- **The problem:** a redirect saved in the dashboard (Redirects) sent `/patient-information/patient-information-form/` to `/patient-information/#forms`. Since 3.7.4 the website reads the dashboard again, so that redirect went live and the button on /patient-information/ took visitors straight back to the same spot instead of opening the form.
+- **The fix:** `next.config.mjs` now ignores any dashboard redirect whose "from" address is a page on the website, and the build log says so: `[redirects] IGNORED <from> -> <to>: <from> is a page on the website. Remove this redirect under Redirects in the dashboard.` Redirects for old addresses that are not pages still work as before.
+- **Nothing in the dashboard was changed or deleted.** The redirect entry is still there and can be removed under Redirects.
+- **Files:** `next.config.mjs`, `package.json`, `package-lock.json`, this file.
+
 ## 3.7.4 (15 Dec 2026): blog articles with photos can be saved and published again
 
 An update to the existing repo (main at 3.7.3), not a rebuild. Design, wording, addresses, forms, the landing pages and their call tracking number are unchanged.
