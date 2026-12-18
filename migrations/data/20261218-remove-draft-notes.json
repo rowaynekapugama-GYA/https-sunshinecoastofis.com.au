@@ -1,0 +1,99 @@
+{
+ "pages": {
+  "locations-gympie": {
+   "ops": [
+    {
+     "op": "field",
+     "section": "s2",
+     "key": "f4",
+     "prop": "value",
+     "old": "[CONFIRM WITH CLIENT: whether there is any visiting consulting service for Gympie patients (the old website mentioned a visiting service at Noosa Private Hospital), and the usual travel time from Gympie to Buderim.]",
+     "new": ""
+    }
+   ]
+  },
+  "locations-hervey-bay": {
+   "ops": [
+    {
+     "op": "field",
+     "section": "s2",
+     "key": "f14",
+     "prop": "value",
+     "old": "Consultations and theatre days",
+     "new": "Consultations"
+    },
+    {
+     "op": "field",
+     "section": "s2",
+     "key": "f16",
+     "prop": "value",
+     "old": "[CONFIRM WITH CLIENT: whether any consultations are held in Hervey Bay, and on which days; and the usual theatre days at St Stephen's Private Hospital.]",
+     "new": ""
+    },
+    {
+     "op": "field",
+     "section": "s2",
+     "key": "f28",
+     "prop": "value",
+     "old": "Our surgeons provide the full scope of oral and maxillofacial surgery. [CONFIRM WITH CLIENT: which of these are performed at St Stephen's Private Hospital.]",
+     "new": "Our surgeons provide the full scope of oral and maxillofacial surgery:"
+    },
+    {
+     "op": "field",
+     "section": "s2",
+     "key": "f4",
+     "prop": "value",
+     "old": "Surgery under general anaesthetic is performed with a specialist anaesthetist. [CONFIRM WITH CLIENT: which surgeon or surgeons operate at St Stephen's Private Hospital, Dr Trent Lincoln, Dr Andrew Higgins or both.]",
+     "new": "Surgery under general anaesthetic is performed with a specialist anaesthetist."
+    }
+   ]
+  },
+  "privacy-policy": {
+   "ops": [
+    {
+     "op": "field",
+     "section": "s2",
+     "key": "f3",
+     "prop": "value",
+     "old": "This policy explains how Sunshine Coast Oral, Facial &amp; Implant Specialists ([CONFIRM: legal entity name], ABN [CONFIRM: ABN]) collects, uses, discloses and protects your personal information, including your health information. We are bound by the <em>Privacy Act 1988</em> (Cth) and the Australian Privacy Principles (APPs).",
+     "new": "This policy explains how Sunshine Coast Oral, Facial &amp; Implant Specialists collects, uses, discloses and protects your personal information, including your health information. We are bound by the <em>Privacy Act 1988</em> (Cth) and the Australian Privacy Principles (APPs)."
+    },
+    {
+     "op": "field",
+     "section": "s2",
+     "key": "f80",
+     "prop": "value",
+     "old": "We store your information in our practice management system [CONFIRM: name of practice management system and whether it is hosted in Australia] and in secure paper or electronic records. We take reasonable steps to protect it from misuse, interference, loss and unauthorised access, modification or disclosure, including staff confidentiality obligations, password and access controls, and secure storage and disposal.",
+     "new": "We store your information in our practice management system and in secure paper or electronic records. We take reasonable steps to protect it from misuse, interference, loss and unauthorised access, modification or disclosure, including staff confidentiality obligations, password and access controls, and secure storage and disposal."
+    },
+    {
+     "op": "field",
+     "section": "s2",
+     "key": "f81",
+     "prop": "value",
+     "old": "We keep health records for as long as the law requires [CONFIRM: retention period, for example at least 7 years after the last contact for adults, and until a patient who was a child turns 25], then destroy or de-identify them securely.",
+     "new": "We keep health records for as long as the law requires, then destroy or de-identify them securely."
+    },
+    {
+     "op": "field",
+     "section": "s3",
+     "key": "f15",
+     "prop": "value",
+     "old": "We do not send your health records overseas. Some of the services that support our website may store or process information outside Australia, including Google (website analytics) in the United States and other countries, and SMTP2GO (website form emails) [CONFIRM: the countries where SMTP2GO stores data for this account]. Our website hosting and dashboard database are located in Sydney, Australia.",
+     "new": "We do not send your health records overseas. Some of the services that support our website may store or process information outside Australia, including Google (website analytics) in the United States and other countries, and SMTP2GO (website form emails). Our website hosting and dashboard database are located in Sydney, Australia."
+    },
+    {
+     "op": "field",
+     "section": "s3",
+     "key": "f54",
+     "prop": "value",
+     "old": "Privacy officer: [CONFIRM: privacy officer name]<br>Email: [CONFIRM: privacy officer email, for example reception@sunshinecoastofis.com.au]<br>Phone: {{phone}}<br>Post: Suite 5, Nucleus Medical Suites, 23 Elsa Wilson Drive, Buderim QLD 4556",
+     "new": "Phone: {{phone}}<br>Post: Suite 5, Nucleus Medical Suites, 23 Elsa Wilson Drive, Buderim QLD 4556"
+    }
+   ]
+  }
+ },
+ "team": [],
+ "posts": [],
+ "redirects": []
+}

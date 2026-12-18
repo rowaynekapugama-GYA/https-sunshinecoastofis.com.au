@@ -41,7 +41,7 @@
           "value": "<em>Last updated: 2 November 2026</em>"
         },
         "f3": {
-          "value": "This policy explains how Sunshine Coast Oral, Facial &amp; Implant Specialists ([CONFIRM: legal entity name], ABN [CONFIRM: ABN]) collects, uses, discloses and protects your personal information, including your health information. We are bound by the <em>Privacy Act 1988</em> (Cth) and the Australian Privacy Principles (APPs)."
+          "value": "This policy explains how Sunshine Coast Oral, Facial &amp; Implant Specialists collects, uses, discloses and protects your personal information, including your health information. We are bound by the <em>Privacy Act 1988</em> (Cth) and the Australian Privacy Principles (APPs)."
         },
         "f4": {
           "value": "In this policy, \"we\", \"us\" and \"our\" mean our practice, including our surgeons and staff. Our rooms are at Suite 5, Nucleus Medical Suites, 23 Elsa Wilson Drive, Buderim QLD 4556."
@@ -272,10 +272,10 @@
           "value": "Storage and security"
         },
         "f80": {
-          "value": "We store your information in our practice management system [CONFIRM: name of practice management system and whether it is hosted in Australia] and in secure paper or electronic records. We take reasonable steps to protect it from misuse, interference, loss and unauthorised access, modification or disclosure, including staff confidentiality obligations, password and access controls, and secure storage and disposal."
+          "value": "We store your information in our practice management system and in secure paper or electronic records. We take reasonable steps to protect it from misuse, interference, loss and unauthorised access, modification or disclosure, including staff confidentiality obligations, password and access controls, and secure storage and disposal."
         },
         "f81": {
-          "value": "We keep health records for as long as the law requires [CONFIRM: retention period, for example at least 7 years after the last contact for adults, and until a patient who was a child turns 25], then destroy or de-identify them securely."
+          "value": "We keep health records for as long as the law requires, then destroy or de-identify them securely."
         },
         "f82": {
           "value": ""
@@ -408,7 +408,7 @@
           "value": "Overseas disclosure"
         },
         "f15": {
-          "value": "We do not send your health records overseas. Some of the services that support our website may store or process information outside Australia, including Google (website analytics) in the United States and other countries, and SMTP2GO (website form emails) [CONFIRM: the countries where SMTP2GO stores data for this account]. Our website hosting and dashboard database are located in Sydney, Australia."
+          "value": "We do not send your health records overseas. Some of the services that support our website may store or process information outside Australia, including Google (website analytics) in the United States and other countries, and SMTP2GO (website form emails). Our website hosting and dashboard database are located in Sydney, Australia."
         },
         "f16": {
           "value": ""
@@ -525,7 +525,7 @@
           "value": "Contact our privacy officer"
         },
         "f54": {
-          "value": "Privacy officer: [CONFIRM: privacy officer name]<br>Email: [CONFIRM: privacy officer email, for example reception@sunshinecoastofis.com.au]<br>Phone: {{phone}}<br>Post: Suite 5, Nucleus Medical Suites, 23 Elsa Wilson Drive, Buderim QLD 4556"
+          "value": "Phone: {{phone}}<br>Post: Suite 5, Nucleus Medical Suites, 23 Elsa Wilson Drive, Buderim QLD 4556"
         },
         "f55": {
           "value": ""

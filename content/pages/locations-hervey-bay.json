@@ -43,7 +43,7 @@
           "value": "<strong>St Stephen's Private Hospital</strong><br>1 Medical Place, Urraween QLD 4655<br><a href=\"https://www.google.com/maps/place/St+Stephen's+Hospital/@-25.299893,152.8238597,15z\" target=\"_blank\" rel=\"noopener\">Get directions</a>"
         },
         "f4": {
-          "value": "Surgery under general anaesthetic is performed with a specialist anaesthetist. [CONFIRM WITH CLIENT: which surgeon or surgeons operate at St Stephen's Private Hospital, Dr Trent Lincoln, Dr Andrew Higgins or both.]"
+          "value": "Surgery under general anaesthetic is performed with a specialist anaesthetist."
         },
         "f5": {
           "value": ""
@@ -73,13 +73,13 @@
           "value": ""
         },
         "f14": {
-          "value": "Consultations and theatre days"
+          "value": "Consultations"
         },
         "f15": {
           "value": "Consultations are held at our Buderim rooms, Nucleus Medical Suites, Suite 5 (Blue Lifts), 23 Elsa Wilson Drive, Buderim QLD 4556. A 3D CBCT scan is taken in our rooms on the day, so planning can begin straight away."
         },
         "f16": {
-          "value": "[CONFIRM WITH CLIENT: whether any consultations are held in Hervey Bay, and on which days; and the usual theatre days at St Stephen's Private Hospital.]"
+          "value": ""
         },
         "f17": {
           "value": "Call {{phone}} and our team will arrange your consultation and, if you need surgery, your booking at St Stephen's."
@@ -115,7 +115,7 @@
           "value": "Treatment for Hervey Bay patients"
         },
         "f28": {
-          "value": "Our surgeons provide the full scope of oral and maxillofacial surgery. [CONFIRM WITH CLIENT: which of these are performed at St Stephen's Private Hospital.]"
+          "value": "Our surgeons provide the full scope of oral and maxillofacial surgery:"
         },
         "f29": {
           "value": ""

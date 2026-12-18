@@ -1,5 +1,19 @@
 # Changelog
 
+## 3.7.6 (18 Dec 2026): removed internal CONFIRM WITH CLIENT draft notes from /locations/hervey-bay/, /locations/gympie/ and /privacy-policy/
+
+An update to the existing repo (main at 3.7.5).
+
+- **Removed:** the internal "[CONFIRM WITH CLIENT: ...]" and "[CONFIRM: ...]" draft notes that the public could see. No replacement wording, and nothing guessed.
+  - /locations/hervey-bay/: 3 notes (surgeons at St Stephen's; Hervey Bay consultation and theatre days, a paragraph on its own; which treatments are done at St Stephen's).
+  - /locations/gympie/: 1 note (visiting service and travel time, a paragraph on its own).
+  - /privacy-policy/: 7 notes in 5 paragraphs (entity name and ABN, practice management system, retention period, SMTP2GO countries, privacy officer name and email).
+- **Approved small wording fixes that go with it:**
+  - Privacy policy: the now empty "(entity, ABN)" bracket is removed ("...Implant Specialists collects..."), and the empty "Privacy officer:" and "Email:" lines are dropped (Phone and Post stay).
+  - Hervey Bay: the heading "Consultations and theatre days" is now "Consultations", and "Our surgeons provide the full scope of oral and maxillofacial surgery" ends with a colon before the treatment list, as on Gympie.
+- **Where the change is made:** the page content lives in the dashboard database, which every build reads. Migration `20261218_000001_remove_draft_notes` (patch `migrations/data/20261218-remove-draft-notes.json`, applied by `cms/contentPatch.ts`) changes only those 10 fields during the next build. Each field is changed only if it still has the exact wording; anything edited in the dashboard since is skipped and named in the build log under `[content 3.7.6]`. The earlier wording stays in each page's version history. The repo files in `content/pages/` carry the same change.
+- **Unchanged:** design, other wording, addresses, menus, forms and recipients, landing pages and call tracking numbers, schema, redirects.
+
 ## 3.7.5 (17 Dec 2026): "Complete the patient information form" button works again
 
 An update to the existing repo (main at 3.7.4).
